@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tebrikler Tuğçe Yenge!</title>
+    <!-- Şık Yazı Tipi -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Konfeti Efekti İçin Kütüphane -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Arka plan Kabe görseli */
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url('kabe1.jfif');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        /* İlk Karşılama Ekranı */
+        #overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            cursor: pointer;
+            transition: 1s;
+        }
+
+        .kandil {
+            font-size: 80px;
+            filter: drop-shadow(0 0 20px gold);
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); opacity: 0.8; }
+            to { transform: scale(1.1); opacity: 1; }
+        }
+
+        .start-btn {
+            margin-top: 25px;
+            background: #ffd700;
+            border: none;
+            color: black;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Ana Mesaj Kartı */
+        .glass-card {
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(15px);
+            border: 2px solid #ffd700;
+            border-radius: 30px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+            max-width: 550px;
+            width: 90%;
+            display: none; /* Başlangıçta gizli */
+        }
+
+        .glow {
+            font-size: 2.8rem;
+            color: #ffd700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+            margin-bottom: 10px;
+        }
+
+        .yenge-name {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, #ffd700, transparent);
+            margin: 20px 0;
+        }
+
+        .message-box p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .hadis {
+            color: #f1c40f;
+            font-style: italic;
+            font-weight: 300;
+        }
+
+        .footer { margin-top: 30px; opacity: 0.8; }
+        .footer span { color: #ffd700; font-weight: bold; }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <!-- Ses Dosyası -->
+    <audio id="myAudio" loop>
+        <source src="tebrik.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Giriş Ekranı -->
+    <div id="overlay" onclick="baslat()">
+        <div class="kandil">🕯️</div>
+        <button class="start-btn">Sürprizi Aç ✨</button>
+        <p style="margin-top: 15px; opacity: 0.6;">(Devam etmek için tıklayın)</p>
+    </div>
+
+    <!-- Ana Kart -->
+    <div id="main-content" class="glass-card">
+        <div style="font-size: 50px; margin-bottom: 15px;">📖</div>
+        <h1 class="glow">Tebrik Ederim,</h1>
+        <h2 class="yenge-name">Tuğçe Yenge!</h2>
+        
+        <div class="divider"></div>
+        
+        <div class="message-box">
+            <p>Kur'an-ı Kerim yolculuğundaki bu muazzam başarını gönülden tebrik ederim. Rabbim yolunu her daim Kur'an ışığıyla aydınlatsın.</p>
+            <p class="hadis">"Sizin en hayırlınız, Kur'an'ı öğrenen ve öğretendir."</p>
+        </div>
+
+        <div class="footer">
+            <p>Yeğenin <span>Hira</span>'dan Sevgilerle...</p>
+        </div>
+    </div>
+
+    <script>
+        function baslat() {
+            // Müziği çal
+            const audio = document.getElementById("myAudio");
+            audio.play().catch(e => console.log("Ses çalma hatası: ", e));
+
+            // Ekranları değiştir
+            document.getElementById('overlay').classList.add('hidden');
+            const mainContent = document.getElementById('main-content');
+            mainContent.style.display = 'block';
+
+            // Konfeti patlat
+            kutlamaYap();
+        }
+
+        function kutlamaYap() {
+            var end = Date.now() + (5 * 1000);
+            var colors = ['#ffd700', '#ffffff', '#c0c0c0'];
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: colors
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: colors
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+    </script>
+</body>
+</html>
